@@ -1,0 +1,15 @@
+# Dependencies
+node_modules/
+
+# Test output
+test-results/
+playwright-report/
+blob-report/
+playwright/.cache/
+lighthouse-report*
+
+# Local secrets and machine files
+.env
+.env.*
+.claude/settings.local.json
+.DS_Store
