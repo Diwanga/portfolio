@@ -5,6 +5,19 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>[Your Name] · AI Engineer</title>
     <meta name="description" content="[Your Name] is an AI engineer building LLM agents, RAG systems and evaluation pipelines." />
+    <script>
+      // Apply the theme before first paint: saved choice, else the system preference.
+      (function () {
+        var theme;
+        try {
+          theme = localStorage.getItem('theme');
+        } catch (e) {}
+        if (theme !== 'light' && theme !== 'dark') {
+          theme = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+        }
+        document.documentElement.dataset.theme = theme;
+      })();
+    </script>
     <link rel="stylesheet" href="styles.css" />
     <script src="main.js" defer></script>
   </head>
@@ -19,6 +32,10 @@
           <li><a href="#experience">Experience</a></li>
           <li><a href="#contact">Contact</a></li>
         </ul>
+        <button class="theme-toggle" type="button" aria-pressed="false" data-theme-toggle>
+          <span class="theme-toggle__icon" aria-hidden="true"></span>
+          <span class="visually-hidden">Light theme</span>
+        </button>
       </nav>
     </header>
 
