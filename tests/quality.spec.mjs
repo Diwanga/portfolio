@@ -50,11 +50,12 @@ test('keyboard Tab reaches the skip link, nav, theme toggle and Hero buttons, ea
 
   const expected = [
     ['link', 'Skip to content'],
-    ['link', '[YN]'],
+    ['link', 'DA'],
     ['link', 'About'],
     ['link', 'Skills'],
     ['link', 'Projects'],
     ['link', 'Experience'],
+    ['link', 'Certifications'],
     ['link', 'Contact'],
     ['button', 'Light theme'],
     ['link', 'Download CV'],

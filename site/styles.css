@@ -9,6 +9,7 @@
   --muted: #9aa7b4;
   --accent: #2dd4bf;
   --accent-ink: #04201c;
+  --online: #22c55e;
 
   --font-sans: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace;
@@ -27,6 +28,7 @@
   --muted: #475569;
   --accent: #0f766e; /* contrast-safe teal: 5.2:1 on --bg */
   --accent-ink: #ffffff;
+  --online: #16a34a;
 }
 
 *,
@@ -212,6 +214,38 @@ section[id] {
   font-size: clamp(2.25rem, 6vw, 3.75rem);
   line-height: 1.1;
   letter-spacing: -0.02em;
+}
+
+/* "Online" status dot after the name: green with a soft pulsing ring. */
+.status-dot {
+  position: relative;
+  display: inline-block;
+  width: 0.28em;
+  height: 0.28em;
+  margin-left: 0.18em;
+  border-radius: 50%;
+  background: var(--online);
+  vertical-align: 0.12em;
+}
+
+.status-dot::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: var(--online);
+  animation: status-pulse 2s ease-out infinite;
+}
+
+@keyframes status-pulse {
+  from {
+    transform: scale(1);
+    opacity: 0.6;
+  }
+  to {
+    transform: scale(2.6);
+    opacity: 0;
+  }
 }
 
 .hero__title {
@@ -436,6 +470,59 @@ section[id] {
   color: var(--muted);
 }
 
+/* Certifications: badge cards linking to their Credly verification pages. */
+.certs {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr));
+  gap: 1.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cert {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35rem;
+  height: 100%;
+  padding: 1.5rem 1.25rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--text);
+  text-align: center;
+  text-decoration: none;
+}
+
+.cert:hover {
+  border-color: var(--accent);
+}
+
+.cert__badge {
+  width: 7.5rem;
+  height: 7.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.cert__name {
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.cert__meta {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.cert__verify {
+  margin-top: auto;
+  padding-top: 0.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--accent);
+}
+
 .contact__intro {
   max-width: 42rem;
   margin: 0 0 1.5rem;
@@ -486,6 +573,11 @@ section[id] {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
+  }
+
+  .status-dot::after {
+    animation: none;
+    opacity: 0;
   }
 }
 

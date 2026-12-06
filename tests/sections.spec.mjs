@@ -35,29 +35,31 @@ test('a Recruiter sees each Role with title, company, dates and 2–3 Results in
   const roles = experience.getByRole('article');
   const roleCount = await roles.count();
   expect(roleCount).toBeGreaterThanOrEqual(1);
-  expect(roleCount).toBeLessThanOrEqual(2);
 
   for (let i = 0; i < roleCount; i++) {
     const role = roles.nth(i);
     await expect(role.getByRole('heading', { level: 3 })).toContainText(/\S/);
-    await expect(role.getByText(/\[Company/)).toBeVisible();
-    await expect(role.getByText(/\[\w{3} \d{4}\]/).first()).toBeVisible();
+    await expect(role.getByText(/[A-Z][a-z]{2} \d{4} – ([A-Z][a-z]{2} \d{4}|Present)/)).toBeVisible();
     const results = role.getByRole('listitem');
     expect(await results.count()).toBeGreaterThanOrEqual(2);
     expect(await results.count()).toBeLessThanOrEqual(3);
   }
 });
 
-test('every invented date in Experience is findable by a search for "[", including in attributes', async ({ page }) => {
+test('no [placeholder] text or links are left on the page', async ({ page }) => {
   await page.goto('/');
 
-  const attributes = await page
-    .getByRole('region', { name: 'Experience' })
-    .evaluate((section) =>
-      [...section.querySelectorAll('*')].flatMap((node) => [...node.attributes].map((a) => `${a.name}="${a.value}"`)),
-    );
-  const datelike = attributes.filter((a) => /\d{4}/.test(a) && !a.includes('['));
-  expect(datelike).toEqual([]);
+  const leftovers = await page.evaluate(() => {
+    const found = [];
+    if (document.title.includes('[')) found.push(`title: ${document.title}`);
+    for (const node of document.querySelectorAll('*')) {
+      for (const attr of node.attributes) if (attr.value.includes('[')) found.push(`${attr.name}="${attr.value}"`);
+    }
+    const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+    while (walker.nextNode()) if (walker.currentNode.textContent.includes('[')) found.push(walker.currentNode.textContent.trim());
+    return found;
+  });
+  expect(leftovers).toEqual([]);
 });
 
 test.describe('a Visitor who prefers reduced motion', () => {
@@ -83,12 +85,35 @@ test.describe('a Visitor who prefers reduced motion', () => {
   });
 });
 
+test('a Recruiter sees each certification with its badge, issuer, date and a link to verify it', async ({ page }) => {
+  await page.goto('/');
+
+  const certifications = page.getByRole('region', { name: 'Certifications' });
+  await expect(certifications.getByRole('heading', { level: 2, name: 'Certifications' })).toBeVisible();
+
+  const links = certifications.getByRole('link');
+  expect(await links.count()).toBeGreaterThanOrEqual(1);
+  for (let i = 0; i < (await links.count()); i++) {
+    const link = links.nth(i);
+    await expect(link).toHaveAttribute('href', /^https:\/\/www\.credly\.com\/badges\//);
+    await expect(link).toContainText(/AWS Certified/);
+    await expect(link).toContainText(/Issued [A-Z][a-z]{2} \d{4}/);
+    await expect(link).toContainText('Verify on Credly');
+    const badge = link.locator('img');
+    await badge.scrollIntoViewIfNeeded();
+    expect(await badge.evaluate((img) => img.complete && img.naturalWidth > 0)).toBe(true);
+  }
+  await expect(certifications.getByRole('link', { name: /AI Practitioner/ })).toBeVisible();
+  await expect(certifications.getByRole('link', { name: /Solutions Architect/ })).toBeVisible();
+});
+
 test('a Recruiter can reach the owner by email, LinkedIn, GitHub or CV from Contact', async ({ page }) => {
   await page.goto('/');
 
   const contact = page.getByRole('region', { name: 'Contact' });
   await expect(contact.getByRole('heading', { level: 2, name: 'Contact' })).toBeVisible();
   await expect(contact.getByRole('link', { name: /email/i })).toHaveAttribute('href', /^mailto:/);
+  await expect(contact.getByRole('link', { name: /phone/i })).toHaveAttribute('href', /^tel:\+\d+$/);
   await expect(contact.getByRole('link', { name: /linkedin/i })).toHaveAttribute('href', /\S/);
   await expect(contact.getByRole('link', { name: /github/i })).toHaveAttribute('href', /\S/);
   await expect(contact.getByRole('link', { name: /cv/i })).toHaveAttribute('href', 'cv.pdf');
@@ -109,7 +134,7 @@ test('each nav link scrolls to its Section', async ({ page }) => {
   await page.goto('/');
 
   const nav = page.getByRole('navigation', { name: 'Main' });
-  for (const name of ['About', 'Skills', 'Projects', 'Experience', 'Contact']) {
+  for (const name of ['About', 'Skills', 'Projects', 'Experience', 'Certifications', 'Contact']) {
     await nav.getByRole('link', { name, exact: true }).click();
     await expect(page.getByRole('region', { name, exact: true }).getByRole('heading', { level: 2 })).toBeInViewport();
   }

@@ -43,11 +43,12 @@ const ogImage = `<!doctype html>
   .label { color: #2dd4bf; font-size: 28px; letter-spacing: 0.04em; }
   h1 { margin: 0 0 20px; font-size: 84px; line-height: 1.05; letter-spacing: -0.02em; }
   p { margin: 0; font-size: 36px; line-height: 1.35; color: #9aa7b4; max-width: 960px; }
+  .dot { display: inline-block; width: 22px; height: 22px; margin-left: 14px; border-radius: 50%; background: #22c55e; box-shadow: 0 0 0 8px rgba(34, 197, 94, 0.25); vertical-align: 10px; }
   .bar { position: absolute; left: 0; bottom: 0; width: 100%; height: 12px; background: #2dd4bf; }
 </style></head>
 <body>
-  <div class="top"><div class="avatar mono">${escape(initials)}</div><div class="label mono">AI Engineer · LLMs · RAG · Evals</div></div>
-  <h1>${escape(name)}</h1>
+  <div class="top"><div class="avatar mono">${escape(initials)}</div><div class="label mono">AI Engineer · MCP · Agents · AWS</div></div>
+  <h1>${escape(name)}<span class="dot"></span></h1>
   <p>${escape(title)}</p>
   <div class="bar"></div>
 </body></html>`;
