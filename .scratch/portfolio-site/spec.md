@@ -70,7 +70,7 @@ A single-page portfolio, hosted on AWS (a private S3 bucket behind CloudFront wi
 
 ## Implementation Decisions
 
-- **No framework, no build step.** Plain HTML, one stylesheet and one small script. What's in the site folder is exactly what's served.
+- **No framework, no build step.** Plain HTML, one stylesheet and one small script. What's in the site folder is exactly what's served. Accepted exception: a tiny inline script in `<head>` that applies the saved or system theme before first paint, so there's no flash of the wrong theme; it can't live in the deferred script without reintroducing the flash.
 - **Site files live in their own folder** (separate from the project root), so the deploy uploads that one folder and nothing else. The current empty root page moves there. Notes, glossary, specs, skills and test tooling stay outside it.
 - **One page, six Sections** in this order: **Hero**, About, Skills, Projects, Experience, Contact, with a sticky top navigation that links to each and a footer.
 - **Projects come from a data file.** A JSON list of **Projects** sits in the site folder and the script renders it into the Projects **Section**. Each entry: title, summary, problem, built, result, stack (list of tags), optional links (GitHub, demo, video) and an optional image with alt text. An empty list renders "Projects coming soon". If the script fails or JavaScript is off, the "coming soon" message is what shows, so the **Section** is never blank.
