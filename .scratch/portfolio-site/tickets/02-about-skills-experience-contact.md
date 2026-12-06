@@ -6,12 +6,12 @@ Parent: `.scratch/portfolio-site/spec.md`
 
 **Blocked by:** 01 (Site folder, Hero shell and test harness)
 
-**Status:** ready-for-agent
+**Status:** resolved
 
-- [ ] About **Section** with a heading and placeholder bio
-- [ ] Skills **Section** shows the five agreed groups as tags, with no ratings or percentage bars
-- [ ] Experience **Section** shows one or two placeholder **Roles**, each with title, company, dates and 2–3 **Result** bullets
-- [ ] Contact **Section** links to placeholder email (mailto), LinkedIn, GitHub and the CV PDF path
-- [ ] "Contact me" in the **Hero** jumps to Contact; "Download CV" points at the CV path
-- [ ] Each nav link scrolls to its **Section**
-- [ ] Tests assert each **Section** has its heading and content, every link has an href, and no internal anchor is broken
+- [x] About **Section** with a heading and placeholder bio
+- [x] Skills **Section** shows the five agreed groups as tags, with no ratings or percentage bars
+- [x] Experience **Section** shows one or two placeholder **Roles**, each with title, company, dates and 2–3 **Result** bullets
+- [x] Contact **Section** links to placeholder email (mailto), LinkedIn, GitHub and the CV PDF path
+- [x] "Contact me" in the **Hero** jumps to Contact; "Download CV" points at the CV path
+- [x] Each nav link scrolls to its **Section**
+- [x] Tests assert each **Section** has its heading and content, every link has an href, and no internal anchor is broken

@@ -37,6 +37,137 @@
           <a class="btn btn--ghost" href="#contact">Contact me</a>
         </div>
       </section>
+
+      <section id="about" class="section" aria-labelledby="about-heading">
+        <h2 id="about-heading" class="section__title">About</h2>
+        <div class="about">
+          <p>
+            [Bio, 2–3 sentences: who you are and the kind of AI engineering you do.
+            Example: I'm an applied AI engineer who ships LLM features to production: agents that call real tools,
+            retrieval pipelines grounded in company data, and the evaluation harnesses that keep them honest.]
+          </p>
+          <p>
+            [What you're looking for. Example: I'm looking for a full-time AI engineering role on a product team,
+            and I'm open to freelance work building LLM prototypes and RAG systems.]
+          </p>
+        </div>
+      </section>
+
+      <section id="skills" class="section" aria-labelledby="skills-heading">
+        <h2 id="skills-heading" class="section__title">Skills</h2>
+        <div class="skills">
+          <div class="skills__group">
+            <h3 id="skills-llm" class="skills__label">LLMs and agents</h3>
+            <ul class="tags" aria-labelledby="skills-llm">
+              <li class="tag">OpenAI API</li>
+              <li class="tag">Anthropic Claude</li>
+              <li class="tag">Open-source LLMs</li>
+              <li class="tag">Prompt engineering</li>
+              <li class="tag">Tool / function calling</li>
+              <li class="tag">LangChain</li>
+              <li class="tag">LangGraph</li>
+              <li class="tag">MCP</li>
+            </ul>
+          </div>
+          <div class="skills__group">
+            <h3 id="skills-rag" class="skills__label">RAG and data</h3>
+            <ul class="tags" aria-labelledby="skills-rag">
+              <li class="tag">Embeddings</li>
+              <li class="tag">Vector databases</li>
+              <li class="tag">pgvector</li>
+              <li class="tag">Hybrid search</li>
+              <li class="tag">Re-ranking</li>
+              <li class="tag">Chunking &amp; ingestion</li>
+              <li class="tag">LlamaIndex</li>
+            </ul>
+          </div>
+          <div class="skills__group">
+            <h3 id="skills-eval" class="skills__label">Evaluation and safety</h3>
+            <ul class="tags" aria-labelledby="skills-eval">
+              <li class="tag">LLM evals</li>
+              <li class="tag">LLM-as-judge</li>
+              <li class="tag">Golden datasets</li>
+              <li class="tag">Guardrails</li>
+              <li class="tag">Hallucination checks</li>
+              <li class="tag">Tracing &amp; observability</li>
+            </ul>
+          </div>
+          <div class="skills__group">
+            <h3 id="skills-eng" class="skills__label">Engineering</h3>
+            <ul class="tags" aria-labelledby="skills-eng">
+              <li class="tag">Python</li>
+              <li class="tag">TypeScript</li>
+              <li class="tag">FastAPI</li>
+              <li class="tag">REST APIs</li>
+              <li class="tag">SQL</li>
+              <li class="tag">Testing</li>
+              <li class="tag">Git</li>
+            </ul>
+          </div>
+          <div class="skills__group">
+            <h3 id="skills-cloud" class="skills__label">Cloud and MLOps</h3>
+            <ul class="tags" aria-labelledby="skills-cloud">
+              <li class="tag">AWS</li>
+              <li class="tag">Amazon Bedrock</li>
+              <li class="tag">Docker</li>
+              <li class="tag">CI/CD</li>
+              <li class="tag">Serverless</li>
+              <li class="tag">Monitoring</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section id="projects" class="section" aria-labelledby="projects-heading">
+        <h2 id="projects-heading" class="section__title">Projects</h2>
+        <p>Projects coming soon</p>
+      </section>
+
+      <section id="experience"class="section" aria-labelledby="experience-heading">
+        <h2 id="experience-heading" class="section__title">Experience</h2>
+        <ol class="timeline">
+          <li class="timeline__item">
+            <article class="role" aria-labelledby="role-1-title">
+              <h3 id="role-1-title" class="role__title">[Job Title, e.g. AI Engineer]</h3>
+              <p class="role__meta">
+                <span class="role__company">[Company Name]</span>
+                <span class="role__dates"><time datetime="2024-01">[Jan 2024]</time> – <span>[Present]</span></span>
+              </p>
+              <ul class="role__results">
+                <li>[Result with a number, e.g. Shipped a RAG assistant that cut support ticket handling time by 35%.]</li>
+                <li>[Result with a number, e.g. Built an eval suite of 500 cases that caught regressions before every release.]</li>
+                <li>[Result with a number, e.g. Reduced LLM cost per request by 40% through caching and model routing.]</li>
+              </ul>
+            </article>
+          </li>
+          <li class="timeline__item">
+            <article class="role" aria-labelledby="role-2-title">
+              <h3 id="role-2-title" class="role__title">[Job Title, e.g. Software Engineer]</h3>
+              <p class="role__meta">
+                <span class="role__company">[Company Name]</span>
+                <span class="role__dates"><time datetime="2021-06">[Jun 2021]</time> – <time datetime="2023-12">[Dec 2023]</time></span>
+              </p>
+              <ul class="role__results">
+                <li>[Result with a number, e.g. Built a document-classification pipeline processing 10k files a day at 94% accuracy.]</li>
+                <li>[Result with a number, e.g. Cut API latency by 50% by redesigning the data access layer.]</li>
+              </ul>
+            </article>
+          </li>
+        </ol>
+      </section>
+
+      <section id="contact" class="section" aria-labelledby="contact-heading">
+        <h2 id="contact-heading" class="section__title">Contact</h2>
+        <p class="contact__intro">
+          [One line inviting contact. Example: Hiring for an AI engineering role, or need help with an LLM project? I'd like to hear from you.]
+        </p>
+        <ul class="contact__links">
+          <li><a class="contact__link" href="mailto:[you@example.com]"><span class="contact__label">Email</span> [you@example.com]</a></li>
+          <li><a class="contact__link" href="[LinkedIn URL]" rel="noopener"><span class="contact__label">LinkedIn</span> [linkedin.com/in/your-handle]</a></li>
+          <li><a class="contact__link" href="[GitHub URL]" rel="noopener"><span class="contact__label">GitHub</span> [github.com/your-handle]</a></li>
+          <li><a class="contact__link" href="cv.pdf" download><span class="contact__label">CV</span> Download PDF</a></li>
+        </ul>
+      </section>
     </main>
 
     <footer class="site-footer">
