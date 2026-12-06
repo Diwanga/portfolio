@@ -3,7 +3,9 @@
   "version": "1.0.0",
   "scripts": {
     "test": "playwright test",
-    "serve": "node tests/serve.mjs"
+    "serve": "node tests/serve.mjs",
+    "deploy": "./deploy.sh",
+    "deploy:dry-run": "./deploy.sh --dry-run"
   },
   "devDependencies": {
     "@playwright/test": "^1.65.2"
