@@ -6,6 +6,8 @@ document.querySelectorAll('[data-year]').forEach((el) => {
 // Theme toggle: a "Light theme" switch. The initial theme is set before first
 // paint by the inline script in index.html; this keeps the button in sync and
 // remembers the Visitor's choice when storage is available.
+// The storage key 'theme' and values 'light' / 'dark' are also hard-coded in
+// that inline <head> script: change both together.
 document.querySelectorAll('[data-theme-toggle]').forEach((toggle) => {
   const root = document.documentElement;
   const sync = () => toggle.setAttribute('aria-pressed', String(root.dataset.theme === 'light'));
@@ -31,8 +33,14 @@ const PROJECT_LINKS = [
   ['video', 'Video'],
 ];
 
+const PROJECT_DETAILS = [
+  ['problem', 'Problem'],
+  ['built', 'What I built'],
+  ['result', 'Result'],
+];
+
 // Build an element whose content is plain text (never parsed as HTML).
-function el(tag, className, text) {
+function createTextElement(tag, className, text) {
   const node = document.createElement(tag);
   if (className) node.className = className;
   if (text !== undefined) node.textContent = String(text);
@@ -41,48 +49,44 @@ function el(tag, className, text) {
 
 function renderProject(project, index) {
   const headingId = `project-${index}-title`;
-  const card = el('article', 'project');
+  const card = createTextElement('article', 'project');
   card.setAttribute('aria-labelledby', headingId);
 
   if (project.image && project.image.src) {
-    const img = el('img', 'project__image');
+    const img = createTextElement('img', 'project__image');
     img.src = project.image.src;
     img.alt = project.image.alt || '';
     img.loading = 'lazy';
     card.append(img);
   }
 
-  const title = el('h3', 'project__title', project.title);
+  const title = createTextElement('h3', 'project__title', project.title);
   title.id = headingId;
-  card.append(title, el('p', 'project__summary', project.summary));
+  card.append(title, createTextElement('p', 'project__summary', project.summary));
 
-  const details = el('dl', 'project__details');
-  for (const [key, label] of [
-    ['problem', 'Problem'],
-    ['built', 'What I built'],
-    ['result', 'Result'],
-  ]) {
-    details.append(el('dt', null, label), el('dd', null, project[key]));
+  const details = createTextElement('dl', 'project__details');
+  for (const [key, label] of PROJECT_DETAILS) {
+    details.append(createTextElement('dt', null, label), createTextElement('dd', null, project[key]));
   }
   card.append(details);
 
   if (Array.isArray(project.stack) && project.stack.length) {
-    const tags = el('ul', 'project__stack');
+    const tags = createTextElement('ul', 'tags');
     tags.setAttribute('aria-label', 'Tech stack');
-    project.stack.forEach((tag) => tags.append(el('li', 'project__tag', tag)));
+    project.stack.forEach((tag) => tags.append(createTextElement('li', 'tag', tag)));
     card.append(tags);
   }
 
   const links = project.links || {};
   const present = PROJECT_LINKS.filter(([key]) => links[key]);
   if (present.length) {
-    const list = el('ul', 'project__links');
+    const list = createTextElement('ul', 'project__links');
     for (const [key, label] of present) {
-      const a = el('a', null, label);
+      const a = createTextElement('a', null, label);
       a.href = links[key];
       a.target = '_blank';
       a.rel = 'noopener noreferrer';
-      const item = el('li');
+      const item = createTextElement('li');
       item.append(a);
       list.append(item);
     }

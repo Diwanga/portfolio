@@ -41,11 +41,46 @@ test('a Recruiter sees each Role with title, company, dates and 2–3 Results in
     const role = roles.nth(i);
     await expect(role.getByRole('heading', { level: 3 })).toContainText(/\S/);
     await expect(role.getByText(/\[Company/)).toBeVisible();
-    await expect(role.locator('time').first()).toBeVisible();
+    await expect(role.getByText(/\[\w{3} \d{4}\]/).first()).toBeVisible();
     const results = role.getByRole('listitem');
     expect(await results.count()).toBeGreaterThanOrEqual(2);
     expect(await results.count()).toBeLessThanOrEqual(3);
   }
+});
+
+test('every invented date in Experience is findable by a search for "[", including in attributes', async ({ page }) => {
+  await page.goto('/');
+
+  const attributes = await page
+    .getByRole('region', { name: 'Experience' })
+    .evaluate((section) =>
+      [...section.querySelectorAll('*')].flatMap((node) => [...node.attributes].map((a) => `${a.name}="${a.value}"`)),
+    );
+  const datelike = attributes.filter((a) => /\d{4}/.test(a) && !a.includes('['));
+  expect(datelike).toEqual([]);
+});
+
+test.describe('a Visitor who prefers reduced motion', () => {
+  test.use({ reducedMotion: 'reduce' });
+
+  test('gets instant scrolling and no transitions or animations', async ({ page }) => {
+    await page.goto('/');
+
+    const moving = await page.evaluate(() => {
+      const still = (durations) => durations.split(',').every((d) => parseFloat(d) <= 0.01);
+      return [document.documentElement, ...document.body.querySelectorAll('*')]
+        .filter((node) => {
+          const style = getComputedStyle(node);
+          return (
+            (node === document.documentElement && style.scrollBehavior !== 'auto') ||
+            !still(style.transitionDuration) ||
+            !still(style.animationDuration)
+          );
+        })
+        .map((node) => node.tagName + (node.className ? `.${node.className}` : ''));
+    });
+    expect(moving).toEqual([]);
+  });
 });
 
 test('a Recruiter can reach the owner by email, LinkedIn, GitHub or CV from Contact', async ({ page }) => {
