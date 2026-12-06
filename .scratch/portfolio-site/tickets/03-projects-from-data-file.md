@@ -6,12 +6,12 @@ Parent: `.scratch/portfolio-site/spec.md`
 
 **Blocked by:** 01 (Site folder, Hero shell and test harness)
 
-**Status:** ready-for-agent
+**Status:** resolved
 
-- [ ] The data file ships as an empty list
-- [ ] Empty list → "Projects coming soon" is shown
-- [ ] JavaScript disabled or data load failure → "Projects coming soon" is shown
-- [ ] A **Project** entry has: title, summary, problem, built, result, stack tags; optional GitHub/demo/video links; optional image with alt text
-- [ ] A card renders only the optional links and image that exist, with no empty placeholders
-- [ ] Data text is rendered as text (not injected as HTML)
-- [ ] Tests cover: empty list, one fully populated **Project**, and one with only required fields (using test fixtures, not the shipped data file)
+- [x] The data file ships as an empty list
+- [x] Empty list → "Projects coming soon" is shown
+- [x] JavaScript disabled or data load failure → "Projects coming soon" is shown
+- [x] A **Project** entry has: title, summary, problem, built, result, stack tags; optional GitHub/demo/video links; optional image with alt text
+- [x] A card renders only the optional links and image that exist, with no empty placeholders
+- [x] Data text is rendered as text (not injected as HTML)
+- [x] Tests cover: empty list, one fully populated **Project**, and one with only required fields (using test fixtures, not the shipped data file)

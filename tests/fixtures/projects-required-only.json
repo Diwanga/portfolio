@@ -1,0 +1,10 @@
+[
+  {
+    "title": "Eval Harness <b>for</b> Agents",
+    "summary": "Scores agent runs against a golden set.",
+    "problem": "Prompt changes shipped without any regression check.",
+    "built": "A CLI that replays 200 tasks and grades them with an LLM judge.",
+    "result": "Caught 3 regressions before release in the first month.",
+    "stack": ["Python", "pytest"]
+  }
+]

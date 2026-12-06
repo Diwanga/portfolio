@@ -1,0 +1,19 @@
+[
+  {
+    "title": "Support Ticket RAG Assistant",
+    "summary": "Answers support questions from 40k internal docs with citations.",
+    "problem": "Agents spent 9 minutes per ticket searching scattered docs.",
+    "built": "A hybrid-search RAG pipeline with reranking and an eval harness.",
+    "result": "Cut average handling time by 38% at 92% answer accuracy.",
+    "stack": ["Python", "LangGraph", "pgvector"],
+    "links": {
+      "github": "https://github.com/example/rag-assistant",
+      "demo": "https://demo.example.com/rag",
+      "video": "https://video.example.com/rag"
+    },
+    "image": {
+      "src": "images/rag-architecture.svg",
+      "alt": "Architecture diagram of the retrieval pipeline"
+    }
+  }
+]
