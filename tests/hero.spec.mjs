@@ -5,7 +5,9 @@ test('a Recruiter sees the owner name, title and both calls to action in the Her
 
   const hero = page.getByRole('region', { name: 'Introduction' });
   await expect(hero.getByRole('heading', { level: 1 })).toHaveText('[Your Name]');
-  await expect(hero.getByText('AI Engineer', { exact: false }).first()).toBeVisible();
+  await expect(
+    hero.getByText('AI Engineer building LLM agents, RAG systems and evaluation pipelines.', { exact: true }),
+  ).toBeVisible();
   await expect(hero.getByRole('link', { name: 'Download CV' })).toBeVisible();
   await expect(hero.getByRole('link', { name: 'Contact me' })).toBeVisible();
 });
