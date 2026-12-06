@@ -1,4 +1,4 @@
-this is my portfoliyo webste that will be host in s3 sites. this is AI engineer portfoliyo. so be good for that. not yet projects. will add with you
+this is my portfoliyo webste hosted free on GitHub Pages (https://diwanga.github.io/portfolio/), published from the site/ folder by .github/workflows/pages.yml on every push to main. Must stay zero-cost (owner has no budget); deploy.sh for S3/CloudFront is kept but unused. this is AI engineer portfoliyo. so be good for that. not yet projects. will add with you
 
 ## Agent skills
 
