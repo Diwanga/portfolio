@@ -6,13 +6,13 @@ Parent: `.scratch/portfolio-site/spec.md`
 
 **Blocked by:** 01 (Site folder, Hero shell and test harness)
 
-**Status:** ready-for-agent
+**Status:** resolved
 
-- [ ] One command deploys; bucket name and distribution ID come from settings at the top of the script or environment variables
-- [ ] Only the site folder is synced; files deleted locally are deleted from the bucket
-- [ ] HTML and the **Project** data get short cache times; CSS, JS and images get long ones
-- [ ] A CloudFront invalidation runs after a real deploy, not after a dry run
-- [ ] Dry-run mode lists what would change and makes no changes
-- [ ] Missing bucket name or distribution ID → clear error, non-zero exit, nothing uploaded
-- [ ] A test runs the dry run with a fake bucket name (no AWS changes) and asserts only site-folder files are listed, never notes, glossary, specs, skills, docs or test tooling
-- [ ] A test asserts the script refuses to run with missing settings
+- [x] One command deploys; bucket name and distribution ID come from settings at the top of the script or environment variables
+- [x] Only the site folder is synced; files deleted locally are deleted from the bucket
+- [x] HTML and the **Project** data get short cache times; CSS, JS and images get long ones
+- [x] A CloudFront invalidation runs after a real deploy, not after a dry run
+- [x] Dry-run mode lists what would change and makes no changes
+- [x] Missing bucket name or distribution ID → clear error, non-zero exit, nothing uploaded
+- [x] A test runs the dry run with a fake bucket name (no AWS changes) and asserts only site-folder files are listed, never notes, glossary, specs, skills, docs or test tooling
+- [x] A test asserts the script refuses to run with missing settings
