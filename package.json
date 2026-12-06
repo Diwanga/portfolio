@@ -5,10 +5,14 @@
     "test": "playwright test",
     "serve": "node tests/serve.mjs",
     "deploy": "./deploy.sh",
-    "deploy:dry-run": "./deploy.sh --dry-run"
+    "deploy:dry-run": "./deploy.sh --dry-run",
+    "lighthouse": "node tests/lighthouse.mjs",
+    "images": "node tools/make-images.mjs"
   },
   "devDependencies": {
-    "@playwright/test": "^1.65.2"
+    "@playwright/test": "^1.65.2",
+    "chrome-launcher": "^1.2.3",
+    "lighthouse": "^12.8.2"
   },
   "private": true,
   "type": "module"

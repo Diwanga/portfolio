@@ -5,6 +5,25 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>[Your Name] · AI Engineer</title>
     <meta name="description" content="[Your Name] is an AI engineer building LLM agents, RAG systems and evaluation pipelines." />
+    <meta name="theme-color" content="#0b0f14" />
+    <!-- [Site URL] is the live address (CloudFront or your domain) with no trailing slash, e.g. https://d123.cloudfront.net.
+         Link previews need absolute URLs. Regenerate og-image.png after editing your name: npm run images -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="[Your Name]" />
+    <meta property="og:title" content="[Your Name] · AI Engineer" />
+    <meta property="og:description" content="AI engineer building LLM agents, RAG systems and evaluation pipelines." />
+    <meta property="og:url" content="[Site URL]/" />
+    <meta property="og:image" content="[Site URL]/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="[Your Name], AI Engineer: LLM agents, RAG systems and evaluation pipelines." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="[Your Name] · AI Engineer" />
+    <meta name="twitter:description" content="AI engineer building LLM agents, RAG systems and evaluation pipelines." />
+    <meta name="twitter:image" content="[Site URL]/og-image.png" />
+    <meta name="twitter:image:alt" content="[Your Name], AI Engineer: LLM agents, RAG systems and evaluation pipelines." />
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="apple-touch-icon.png" />
     <script>
       // Apply the theme before first paint: saved choice, else the system preference.
       // The storage key 'theme' and values 'light' / 'dark' are also used by the
@@ -24,6 +43,7 @@
     <script src="main.js" defer></script>
   </head>
   <body>
+    <a class="skip-link" href="#main">Skip to content</a>
     <header class="site-header">
       <nav class="nav" aria-label="Main">
         <a class="nav__brand" href="#top">[YN]</a>
@@ -41,7 +61,7 @@
       </nav>
     </header>
 
-    <main id="main">
+    <main id="main" tabindex="-1">
       <section id="top" class="hero" aria-label="Introduction">
         <div class="hero__avatar" aria-hidden="true">[YN]</div>
         <p class="hero__eyebrow">AI Engineer · [City, Country / Remote]</p>
