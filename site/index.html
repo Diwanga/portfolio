@@ -5,6 +5,19 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>[Your Name] · AI Engineer</title>
     <meta name="description" content="[Your Name] is an AI engineer building LLM agents, RAG systems and evaluation pipelines." />
+    <script>
+      // Apply the theme before first paint: saved choice, else the system preference.
+      (function () {
+        var theme;
+        try {
+          theme = localStorage.getItem('theme');
+        } catch (e) {}
+        if (theme !== 'light' && theme !== 'dark') {
+          theme = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+        }
+        document.documentElement.dataset.theme = theme;
+      })();
+    </script>
     <link rel="stylesheet" href="styles.css" />
     <script src="main.js" defer></script>
   </head>
@@ -19,6 +32,10 @@
           <li><a href="#experience">Experience</a></li>
           <li><a href="#contact">Contact</a></li>
         </ul>
+        <button class="theme-toggle" type="button" aria-pressed="false" data-theme-toggle>
+          <span class="theme-toggle__icon" aria-hidden="true"></span>
+          <span class="visually-hidden">Light theme</span>
+        </button>
       </nav>
     </header>
 
@@ -118,12 +135,15 @@
         </div>
       </section>
 
-      <section id="projects" class="section" aria-labelledby="projects-heading">
+      <section id="projects" class="section projects" aria-labelledby="projects-heading">
         <h2 id="projects-heading" class="section__title">Projects</h2>
-        <p>Projects coming soon</p>
+        <!-- Cards are rendered by main.js from projects.json. This message stays if there are none or loading fails. -->
+        <div class="projects__list" data-projects>
+          <p class="projects__empty">Projects coming soon</p>
+        </div>
       </section>
 
-      <section id="experience"class="section" aria-labelledby="experience-heading">
+      <section id="experience" class="section" aria-labelledby="experience-heading">
         <h2 id="experience-heading" class="section__title">Experience</h2>
         <ol class="timeline">
           <li class="timeline__item">

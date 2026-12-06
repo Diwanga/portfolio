@@ -6,12 +6,12 @@ Parent: `.scratch/portfolio-site/spec.md`
 
 **Blocked by:** 01 (Site folder, Hero shell and test harness)
 
-**Status:** ready-for-agent
+**Status:** resolved
 
-- [ ] Colours are defined once as tokens, with a dark set and a light set
-- [ ] Teal accent `#2dd4bf` in dark; a contrast-safe teal in light
-- [ ] Initial theme follows the system preference, applied before first paint
-- [ ] The toggle is a labelled button reachable by keyboard and announces its state
-- [ ] The choice persists across reloads; storage errors are ignored safely
-- [ ] Monospace font used only for small labels
-- [ ] Tests cover: system dark → dark, system light → light, toggle flips theme, choice survives reload
+- [x] Colours are defined once as tokens, with a dark set and a light set
+- [x] Teal accent `#2dd4bf` in dark; a contrast-safe teal in light
+- [x] Initial theme follows the system preference, applied before first paint
+- [x] The toggle is a labelled button reachable by keyboard and announces its state
+- [x] The choice persists across reloads; storage errors are ignored safely
+- [x] Monospace font used only for small labels
+- [x] Tests cover: system dark → dark, system light → light, toggle flips theme, choice survives reload
