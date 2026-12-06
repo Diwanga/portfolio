@@ -6,7 +6,7 @@ Parent: `.scratch/portfolio-site/spec.md`
 
 **Blocked by:** None (can start immediately)
 
-**Status:** ready-for-agent
+**Status:** resolved
 
 - [ ] All served files live in one dedicated site folder; the project root holds no served page
 - [ ] Notes, glossary, specs, skills, docs and test tooling are outside the site folder
